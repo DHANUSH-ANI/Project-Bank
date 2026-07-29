@@ -1,0 +1,121 @@
+class BankAccount:
+    # Class Variables
+    bank_name = "SBI Bank"
+    branch_name = "Chennai"
+    ifsc = "SBIN0001234"
+
+    # Constructor
+    def __init__(self, name, account_no, pin, balance):
+        self.name = name
+        self.account_no = account_no
+        self.__pin = pin          # Private Variable
+        self.__balance = balance  # Private Variable
+        self.last_transaction = "No Transaction Done"
+
+    # Private Method
+    def __authentication(self, pin):
+        return self.__pin == pin
+
+    # Private Method
+    def __generate_receipt(self, transaction, amount):
+        print("\n------ RECEIPT ------")
+        print("Transaction :", transaction)
+        print("Amount      :", amount)
+        print("Balance     :", self.__balance)
+        print("---------------------")
+
+    # Private Method
+    def __deposit(self, amount):
+        self.__balance += amount
+        self.last_transaction = f"Deposited ₹{amount}"
+        self.__generate_receipt("Deposit", amount)
+
+    # Private Method
+    def __withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+            self.last_transaction = f"Withdrawn ₹{amount}"
+            self.__generate_receipt("Withdraw", amount)
+        else:
+            print("Insufficient Balance!")
+
+    # Public Method
+    def deposit_money(self):
+        amount = float(input("Enter Deposit Amount: "))
+        pin = int(input("Enter PIN: "))
+
+        if self.__authentication(pin):
+            self.__deposit(amount)
+        else:
+            print("Invalid PIN!")
+
+    # Public Method
+    def withdraw_money(self):
+        amount = float(input("Enter Withdraw Amount: "))
+        pin = int(input("Enter PIN: "))
+
+        if self.__authentication(pin):
+            self.__withdraw(amount)
+        else:
+            print("Invalid PIN!")
+
+    # Public Method
+    def show_balance(self):
+        print("Current Balance:", self.__balance)
+
+    # Public Method
+    def show_details(self):
+        print("\n------ ACCOUNT DETAILS ------")
+        print("Bank Name :", BankAccount.bank_name)
+        print("Branch    :", BankAccount.branch_name)
+        print("IFSC      :", BankAccount.ifsc)
+        print("Name      :", self.name)
+        print("Account No:", self.account_no)
+        print("Balance   :", self.__balance)
+
+    # Public Method
+    def last_transaction_details(self):
+        print("Last Transaction:", self.last_transaction)
+
+
+# ---------------- Main Program ---------------- #
+
+customer = BankAccount(
+    "DHANUSH",
+    1234567890,
+    1234,
+    10000
+)
+
+while True:
+    print("\n====== WELCOME TO SBI BANK ======")
+    print("1. Deposit Money")
+    print("2. Withdraw Money")
+    print("3. Show Balance")
+    print("4. Show Details")
+    print("5. Last Transaction")
+    print("6. Exit")
+
+    choice = int(input("Enter Choice: "))
+
+    if choice == 1:
+        customer.deposit_money()
+
+    elif choice == 2:
+        customer.withdraw_money()
+
+    elif choice == 3:
+        customer.show_balance()
+
+    elif choice == 4:
+        customer.show_details()
+
+    elif choice == 5:
+        customer.last_transaction_details()
+
+    elif choice == 6:
+        print("Thank You for Banking with SBI!")
+        break
+
+    else:
+        print("Invalid Choice!")
